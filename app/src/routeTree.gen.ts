@@ -13,6 +13,7 @@ import { Route as TheArabDilemmaRouteImport } from './routes/the-arab-dilemma'
 import { Route as SubmissionsRouteImport } from './routes/submissions'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as PaperFeedDotxmlRouteImport } from './routes/paper-feed[.]xml'
 import { Route as PaperRouteImport } from './routes/paper'
 import { Route as BooksRouteImport } from './routes/books'
 import { Route as BeyondThePressRouteImport } from './routes/beyond-the-press'
@@ -43,6 +44,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaperFeedDotxmlRoute = PaperFeedDotxmlRouteImport.update({
+  id: '/paper-feed.xml',
+  path: '/paper-feed.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaperRoute = PaperRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/beyond-the-press': typeof BeyondThePressRoute
   '/books': typeof BooksRoute
   '/paper': typeof PaperRoute
+  '/paper-feed.xml': typeof PaperFeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/submissions': typeof SubmissionsRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/beyond-the-press': typeof BeyondThePressRoute
   '/books': typeof BooksRoute
   '/paper': typeof PaperRoute
+  '/paper-feed.xml': typeof PaperFeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/submissions': typeof SubmissionsRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/beyond-the-press': typeof BeyondThePressRoute
   '/books': typeof BooksRoute
   '/paper': typeof PaperRoute
+  '/paper-feed.xml': typeof PaperFeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/submissions': typeof SubmissionsRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/beyond-the-press'
     | '/books'
     | '/paper'
+    | '/paper-feed.xml'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/submissions'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/beyond-the-press'
     | '/books'
     | '/paper'
+    | '/paper-feed.xml'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/submissions'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/beyond-the-press'
     | '/books'
     | '/paper'
+    | '/paper-feed.xml'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/submissions'
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   BeyondThePressRoute: typeof BeyondThePressRoute
   BooksRoute: typeof BooksRoute
   PaperRoute: typeof PaperRoute
+  PaperFeedDotxmlRoute: typeof PaperFeedDotxmlRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SubmissionsRoute: typeof SubmissionsRoute
@@ -253,6 +266,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paper-feed.xml': {
+      id: '/paper-feed.xml'
+      path: '/paper-feed.xml'
+      fullPath: '/paper-feed.xml'
+      preLoaderRoute: typeof PaperFeedDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/paper': {
@@ -342,6 +362,7 @@ const rootRouteChildren: RootRouteChildren = {
   BeyondThePressRoute: BeyondThePressRoute,
   BooksRoute: BooksRoute,
   PaperRoute: PaperRoute,
+  PaperFeedDotxmlRoute: PaperFeedDotxmlRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SubmissionsRoute: SubmissionsRoute,

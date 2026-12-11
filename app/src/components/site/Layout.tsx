@@ -27,8 +27,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="site">
       <div className="topbar">
-        <b>New release:</b> <i>A Manufactured War</i>, updated through August 2026, in ebook
-        and paperback
+        <b>New release:</b> <i>A Manufactured War</i>, updated through August 2026, in ebook and
+        paperback
       </div>
       <header className="site-header">
         <div className="hwrap">
@@ -83,8 +83,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <div>
               <div className="fmark">MAPLE & PINE PRESS</div>
               <p style={{ maxWidth: 280 }}>
-                An independent press in Tokyo, publishing politics, education, fantasy fiction
-                and illustrated children's books for readers worldwide.
+                An independent press in Tokyo, publishing politics, education, fantasy fiction and
+                illustrated children's books for readers worldwide.
               </p>
             </div>
             <div>
@@ -92,7 +92,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <Link to="/books">Full Catalog</Link>
               <Link to="/a-manufactured-war">A Manufactured War</Link>
               <Link to="/the-arab-dilemma">The Arab Dilemma</Link>
-              <Link to="/books">Children's List</Link>
+              <Link to="/books" search={{ list: "kids" }}>
+                Children's List
+              </Link>
             </div>
             <div>
               <h5>Press</h5>
@@ -173,7 +175,9 @@ export function NewsletterBand() {
             {state === "busy" ? "Adding you..." : "Subscribe"}
           </button>
         </div>
-        {state === "ok" && <div className="nlok">Thank you. Please check your inbox for a confirmation email.</div>}
+        {state === "ok" && (
+          <div className="nlok">Thank you. Please check your inbox for a confirmation email.</div>
+        )}
         {state === "err" && (
           <div className="nlerr">Please check the email address and try again.</div>
         )}

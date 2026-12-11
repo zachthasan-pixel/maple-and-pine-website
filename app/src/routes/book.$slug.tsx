@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { useState } from "react";
 
 import { SiteLayout } from "../components/site/Layout";
 import {
@@ -8,6 +9,7 @@ import {
   bookBySlug,
   fullTitle,
   neighbours,
+  seriesBooks,
   type CatalogEntry,
 } from "../components/site/catalog";
 import {
@@ -43,6 +45,10 @@ function bookData(book: CatalogEntry) {
     author: { "@type": "Person", name: "Zahir Hasan", url: AUTHOR_SITE },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_ORIGIN },
     inLanguage: "en",
+    ...(book.series
+      ? { isPartOf: { "@type": "BookSeries", name: book.series.name }, position: book.series.order }
+      : {}),
+    ...(book.isbns.length ? { isbn: book.isbns[0] } : {}),
     url: absoluteUrl(book.href),
     description: searchDescription(book),
     ...(book.coverImg ? { image: absoluteUrl(book.coverImg) } : {}),
@@ -89,8 +95,12 @@ export const Route = createFileRoute("/book/$slug")({
 function BookPage() {
   const book = Route.useLoaderData();
 
-  // Other titles from the same list, for onward reading.
-  const alsoIn = neighbours(book);
+  // The rest of the series first, then other titles from the same list.
+  const series = seriesBooks(book);
+  const inSeries = new Set(series.map((b) => b.slug));
+  const alsoIn = neighbours(book, 4 + series.length)
+    .filter((b) => !inSeries.has(b.slug))
+    .slice(0, 4);
 
   return (
     <SiteLayout>
@@ -99,6 +109,11 @@ function BookPage() {
           <span className={`pill ${book.pillClass}`}>{book.pill}</span>
           <h1>{book.title}</h1>
           {book.subtitle ? <p className="booksub">{book.subtitle}</p> : null}
+          {book.series && series.length > 1 ? (
+            <p className="seriesline">
+              Book {book.series.order} in <i>{book.series.name}</i>
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -135,11 +150,23 @@ function BookPage() {
               <dt>List</dt>
               <dd>{CATEGORY_LABELS[book.pillClass]}</dd>
               <dt>Status</dt>
-              <dd>
-                {book.status === "published" ? "Published" : "Forthcoming"}
-              </dd>
+              <dd>{book.status === "published" ? "Published" : "Forthcoming"}</dd>
               <dt>Publisher</dt>
               <dd>Maple &amp; Pine Press</dd>
+              {book.series ? (
+                <>
+                  <dt>Series</dt>
+                  <dd>
+                    {book.series.name}, book {book.series.order}
+                  </dd>
+                </>
+              ) : null}
+              {book.isbns.length > 0 ? (
+                <>
+                  <dt>ISBN</dt>
+                  <dd>{book.isbns.join(" · ")}</dd>
+                </>
+              ) : null}
             </dl>
 
             {book.asins.length > 0 || book.stores.length > 0 ? (
@@ -152,9 +179,7 @@ function BookPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {book.asins.length > 1 && i === 1
-                      ? "Buy the print edition"
-                      : "Buy on Amazon"}
+                    {book.asins.length > 1 && i === 1 ? "Buy the print edition" : "Buy on Amazon"}
                   </a>
                 ))}
                 {book.stores.map((store) => (
@@ -175,11 +200,32 @@ function BookPage() {
               </p>
             )}
 
+            <ShareButton title={fullTitle(book)} />
+
             <p className="backlink">
               <Link to="/books">← Back to the catalog</Link>
             </p>
           </div>
         </div>
+
+        {series.length > 1 && book.series ? (
+          <section className="alsoin seriesbox">
+            <h2>{book.series.name}, in reading order</h2>
+            <ol>
+              {series.map((b) => (
+                <li key={b.slug} aria-current={b.slug === book.slug ? "page" : undefined}>
+                  {b.slug === book.slug ? (
+                    <span>
+                      {b.title} <em>(this book)</em>
+                    </span>
+                  ) : (
+                    <Link to={b.href}>{b.title}</Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
 
         {alsoIn.length > 0 ? (
           <section className="alsoin">
@@ -199,5 +245,39 @@ function BookPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(bookData(book)) }}
       />
     </SiteLayout>
+  );
+}
+
+/** Share the book: the phone's own share sheet where there is one, otherwise copy the link. */
+function ShareButton({ title }: { title: string }) {
+  const [note, setNote] = useState<string | null>(null);
+  const share = async () => {
+    const url = window.location.href.split(/[?#]/)[0];
+    const nav = navigator as Navigator & { share?: (data: ShareData) => Promise<void> };
+    if (typeof nav.share === "function") {
+      try {
+        await nav.share({ title, url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setNote("Link copied");
+    } catch {
+      setNote(url);
+    }
+    window.setTimeout(() => setNote(null), 2500);
+  };
+  return (
+    <p className="sharerow">
+      <button type="button" className="sharebtn" onClick={() => void share()}>
+        Share this book
+      </button>
+      <span className="sharenote" aria-live="polite">
+        {note}
+      </span>
+    </p>
   );
 }

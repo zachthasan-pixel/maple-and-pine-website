@@ -19,6 +19,10 @@ export type CatalogEntry = {
   coverImg?: string;
   coverFit?: "contain";
   href: string;
+  /** The book's place in a series, when it belongs to one. */
+  series?: { name: string; order: number };
+  /** ISBNs, where the book has them. */
+  isbns: string[];
 };
 
 export type StoreLink = { name: string; url: string };
@@ -48,6 +52,8 @@ type CatalogJsonBook = {
   /** Store pages other than Amazon. Older entries may not have this. */
   links?: { apple?: string | null; google?: string | null };
   press: { href: string; pill: string; featured: boolean; featuredOrder: number | null };
+  series?: { name: string; order: number } | null;
+  isbn?: { paperback?: string | null; hardcover?: string | null } | null;
 };
 
 const BOOKS = (catalogJson as { books: CatalogJsonBook[] }).books;
@@ -73,6 +79,8 @@ export const CATALOG: CatalogEntry[] = BOOKS.map((b) => ({
   coverImg: b.cover ? `/assets/${b.cover}` : undefined,
   coverFit: b.coverFit ?? undefined,
   href: b.press.href,
+  ...(b.series?.name ? { series: { name: b.series.name, order: b.series.order } } : {}),
+  isbns: [b.isbn?.paperback, b.isbn?.hardcover].filter((x): x is string => Boolean(x)),
 }));
 
 export function bookBySlug(slug: string): CatalogEntry | undefined {
@@ -100,6 +108,51 @@ export function neighbours(book: CatalogEntry, count = 4): CatalogEntry[] {
   return out;
 }
 
+/** Every book in this book's series, in reading order (this book included). */
+export function seriesBooks(book: CatalogEntry): CatalogEntry[] {
+  const name = book.series?.name;
+  if (!name) return [];
+  return CATALOG.filter((b) => b.series?.name === name).sort(
+    (a, b) => (a.series?.order ?? 0) - (b.series?.order ?? 0),
+  );
+}
+
+/** Lower case, accents and punctuation folded, so "Canada’s" finds "canadas". */
+function fold(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’'`]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+const searchText = new Map<string, string>();
+
+/** True when every word of the query appears in the book's title, subtitle, series, description or ISBN. */
+export function matchesQuery(book: CatalogEntry, query: string): boolean {
+  const words = fold(query).split(" ").filter(Boolean);
+  if (words.length === 0) return true;
+  let text = searchText.get(book.slug);
+  if (text == null) {
+    text = ` ${fold(
+      [
+        book.title,
+        book.subtitle ?? "",
+        book.series?.name ?? "",
+        ...(book.description ?? []),
+        ...book.isbns,
+        ...book.isbns.map((i) => i.replace(/-/g, "")),
+      ].join(" "),
+    )} `;
+    searchText.set(book.slug, text);
+  }
+  const t = text;
+  // Title words weigh nothing extra: a book matches when it holds every word.
+  return words.every((w) => t.includes(` ${w}`));
+}
+
 export function amazonUrl(asin: string): string {
   return `https://www.amazon.com/dp/${asin}`;
 }
@@ -122,9 +175,7 @@ export function CatalogCard({ book }: { book: CatalogEntry }) {
       <h3>{book.title}</h3>
       <div className="meta">
         {book.subtitle ? <span className="sub">{book.subtitle}</span> : null}
-        {book.description?.[0] ? (
-          <span className="excerpt">{book.description[0]}</span>
-        ) : null}
+        {book.description?.[0] ? <span className="excerpt">{book.description[0]}</span> : null}
         <span>
           Zahir Hasan
           {book.status === "forthcoming" ? " · Forthcoming" : ""}

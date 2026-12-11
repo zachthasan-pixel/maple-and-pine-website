@@ -18,13 +18,27 @@ type Edition = {
 };
 
 export const Route = createFileRoute("/paper")({
-  head: () =>
-    pageHead({
+  head: () => {
+    const head = pageHead({
       title: pageTitle("Today's Paper"),
       description:
         "Maple & Pine Press, the press's daily newspaper from Tokyo: world news, politics, technology and business, published every morning as a printable PDF.",
       path: "/paper",
-    }),
+    });
+    // Feed readers find the daily edition from this page.
+    return {
+      ...head,
+      links: [
+        ...head.links,
+        {
+          rel: "alternate",
+          type: "application/rss+xml",
+          title: "Maple & Pine Press — Today's Paper",
+          href: "/paper-feed.xml",
+        },
+      ],
+    };
+  },
   component: Paper,
 });
 
@@ -130,6 +144,9 @@ function Paper() {
           <p>
             <i>Maple &amp; Pine Press</i>, our morning newspaper: the day's world news, politics,
             technology and business on four printable pages, set fresh before 6 a.m. Tokyo time.
+          </p>
+          <p className="feedline">
+            <a href="/paper-feed.xml">Follow the paper in your feed reader (RSS)</a>
           </p>
         </div>
       </div>
