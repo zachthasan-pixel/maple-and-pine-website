@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-14.pdf",
+    "lead": "Trump expected to host Israel’s new prime minister next week",
+    "front": "/paper/editions/2026-12-14.jpg",
+    "size": 911985
+  },
+  {
     "date": "2026-12-13",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-13.pdf",
@@ -230,13 +238,5 @@
     "lead": "Bessent faults Commerce as Nvidia’s spy scandal reaches Washington",
     "front": "/paper/editions/2026-11-14.jpg",
     "size": 729833
-  },
-  {
-    "date": "2026-11-13",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-13.pdf",
-    "lead": "Jensen Huang resigns from Nvidia, shares plunge",
-    "front": "/paper/editions/2026-11-13.jpg",
-    "size": 803148
   }
 ]
