@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-15",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-15.pdf",
+    "lead": "Supreme Court leaves Ten Commandments school laws in place in Texas and Louisiana",
+    "front": "/paper/editions/2026-12-15.jpg",
+    "size": 854019
+  },
+  {
     "date": "2026-12-14",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-14.pdf",
@@ -230,13 +238,5 @@
     "lead": "Upgrade work blamed for nationwide U.S. flight shutdown",
     "front": "/paper/editions/2026-11-15.jpg",
     "size": 662271
-  },
-  {
-    "date": "2026-11-14",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-14.pdf",
-    "lead": "Bessent faults Commerce as Nvidia’s spy scandal reaches Washington",
-    "front": "/paper/editions/2026-11-14.jpg",
-    "size": 729833
   }
 ]
