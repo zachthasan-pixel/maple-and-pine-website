@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-16.pdf",
+    "lead": "F.D.A. approves the first blood test that screens for many cancers at once",
+    "front": "/paper/editions/2026-12-16.jpg",
+    "size": 905874
+  },
+  {
     "date": "2026-12-15",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-15.pdf",
@@ -230,13 +238,5 @@
     "lead": "Huang’s fall tests the staying power of the A.I. boom",
     "front": "/paper/editions/2026-11-16.jpg",
     "size": 882379
-  },
-  {
-    "date": "2026-11-15",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-15.pdf",
-    "lead": "Upgrade work blamed for nationwide U.S. flight shutdown",
-    "front": "/paper/editions/2026-11-15.jpg",
-    "size": 662271
   }
 ]
