@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-19.pdf",
+    "lead": "Japan approves security overhaul, lifting defense spending 54%",
+    "front": "/paper/editions/2026-12-19.jpg",
+    "size": 981624
+  },
+  {
     "date": "2026-12-18",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-18.pdf",
@@ -230,13 +238,5 @@
     "lead": "Xi greets Trump with a hug as a three-way summit with Putin nears",
     "front": "/paper/editions/2026-11-19.jpg",
     "size": 615772
-  },
-  {
-    "date": "2026-11-18",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-18.pdf",
-    "lead": "Huang says he would be ‘honored’ to return as Nvidia’s chief",
-    "front": "/paper/editions/2026-11-18.jpg",
-    "size": 638727
   }
 ]
