@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-20.pdf",
+    "lead": "F.A.A. officials privately push for A.I. to take over air traffic duties",
+    "front": "/paper/editions/2026-12-20.jpg",
+    "size": 899323
+  },
+  {
     "date": "2026-12-19",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-19.pdf",
@@ -230,13 +238,5 @@
     "lead": "Trump, Xi and Putin hold a first-ever summit, with nuclear arms on the table",
     "front": "/paper/editions/2026-11-20.jpg",
     "size": 706900
-  },
-  {
-    "date": "2026-11-19",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-19.pdf",
-    "lead": "Xi greets Trump with a hug as a three-way summit with Putin nears",
-    "front": "/paper/editions/2026-11-19.jpg",
-    "size": 615772
   }
 ]
