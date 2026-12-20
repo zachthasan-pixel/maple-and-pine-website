@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-21",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-21.pdf",
+    "lead": "States pass 181 A.I. laws as federal action stalls and courts step in",
+    "front": "/paper/editions/2026-12-21.jpg",
+    "size": 903199
+  },
+  {
     "date": "2026-12-20",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-20.pdf",
@@ -230,13 +238,5 @@
     "lead": "Tech rout erases the Nasdaq’s gains for the year",
     "front": "/paper/editions/2026-11-21.jpg",
     "size": 700938
-  },
-  {
-    "date": "2026-11-20",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-20.pdf",
-    "lead": "Trump, Xi and Putin hold a first-ever summit, with nuclear arms on the table",
-    "front": "/paper/editions/2026-11-20.jpg",
-    "size": 706900
   }
 ]
