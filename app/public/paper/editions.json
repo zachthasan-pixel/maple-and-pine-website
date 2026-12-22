@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-23.pdf",
+    "lead": "China, Japan and Europe blast U.S. A.I. chip export curbs",
+    "front": "/paper/editions/2026-12-23.jpg",
+    "size": 904825
+  },
+  {
     "date": "2026-12-22",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-22.pdf",
@@ -230,13 +238,5 @@
     "lead": "Democrats clinch a record House majority",
     "front": "/paper/editions/2026-11-23.jpg",
     "size": 1029688
-  },
-  {
-    "date": "2026-11-22",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-22.pdf",
-    "lead": "Wall Street slides into a correction as A.I. fears spread",
-    "front": "/paper/editions/2026-11-22.jpg",
-    "size": 867910
   }
 ]
