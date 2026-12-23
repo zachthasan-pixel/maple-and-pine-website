@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-24.pdf",
+    "lead": "U.S. chips powered Iranian drones that struck American forces",
+    "front": "/paper/editions/2026-12-24.jpg",
+    "size": 1010740
+  },
+  {
     "date": "2026-12-23",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-23.pdf",
@@ -230,13 +238,5 @@
     "lead": "Nvidia brings back Jensen Huang, with a push from Trump",
     "front": "/paper/editions/2026-11-24.jpg",
     "size": 873527
-  },
-  {
-    "date": "2026-11-23",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-23.pdf",
-    "lead": "Democrats clinch a record House majority",
-    "front": "/paper/editions/2026-11-23.jpg",
-    "size": 1029688
   }
 ]
