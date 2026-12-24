@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-25.pdf",
+    "lead": "Trump says he will sign A.I. chip curb bill as China weighs rare-earth retaliation",
+    "front": "/paper/editions/2026-12-25.jpg",
+    "size": 962755
+  },
+  {
     "date": "2026-12-24",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-24.pdf",
@@ -230,13 +238,5 @@
     "lead": "Back at Nvidia, Huang says sorry as Congress circles",
     "front": "/paper/editions/2026-11-25.jpg",
     "size": 1153705
-  },
-  {
-    "date": "2026-11-24",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-24.pdf",
-    "lead": "Nvidia brings back Jensen Huang, with a push from Trump",
-    "front": "/paper/editions/2026-11-24.jpg",
-    "size": 873527
   }
 ]
