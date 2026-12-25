@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-26.pdf",
+    "lead": "Tokyo core inflation hits 3.1% as cabinet clears record ¥151.7 trillion budget",
+    "front": "/paper/editions/2026-12-26.jpg",
+    "size": 898739
+  },
+  {
     "date": "2026-12-25",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-25.pdf",
@@ -230,13 +238,5 @@
     "lead": "Trump readies new tariffs on China, Japan and the E.U.",
     "front": "/paper/editions/2026-11-26.jpg",
     "size": 960572
-  },
-  {
-    "date": "2026-11-25",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-25.pdf",
-    "lead": "Back at Nvidia, Huang says sorry as Congress circles",
-    "front": "/paper/editions/2026-11-25.jpg",
-    "size": 1153705
   }
 ]
