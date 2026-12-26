@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-27.pdf",
+    "lead": "Japan agrees to 57% spending hike for hosting U.S. troops",
+    "front": "/paper/editions/2026-12-27.jpg",
+    "size": 1014979
+  },
+  {
     "date": "2026-12-26",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-26.pdf",
@@ -230,13 +238,5 @@
     "lead": "When a degree stops paying, students take to the streets",
     "front": "/paper/editions/2026-11-27.jpg",
     "size": 933126
-  },
-  {
-    "date": "2026-11-26",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-26.pdf",
-    "lead": "Trump readies new tariffs on China, Japan and the E.U.",
-    "front": "/paper/editions/2026-11-26.jpg",
-    "size": 960572
   }
 ]
