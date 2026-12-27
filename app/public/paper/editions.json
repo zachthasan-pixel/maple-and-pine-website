@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-28.pdf",
+    "lead": "Secret report found Air Force was unready for Iran war",
+    "front": "/paper/editions/2026-12-28.jpg",
+    "size": 1093618
+  },
+  {
     "date": "2026-12-27",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-27.pdf",
@@ -230,13 +238,5 @@
     "lead": "Japan pushes back as Washington eyes higher tariffs",
     "front": "/paper/editions/2026-11-28.jpg",
     "size": 1028077
-  },
-  {
-    "date": "2026-11-27",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-27.pdf",
-    "lead": "When a degree stops paying, students take to the streets",
-    "front": "/paper/editions/2026-11-27.jpg",
-    "size": 933126
   }
 ]
