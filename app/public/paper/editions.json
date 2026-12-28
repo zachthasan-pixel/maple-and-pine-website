@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2026-12-29.pdf",
+    "lead": "Trump orders strike on Cuba, warns Havana against retaliation",
+    "front": "/paper/editions/2026-12-29.jpg",
+    "size": 898314
+  },
+  {
     "date": "2026-12-28",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-28.pdf",
@@ -230,13 +238,5 @@
     "lead": "Japan set to open debate on nuclear-powered submarines",
     "front": "/paper/editions/2026-11-29.jpg",
     "size": 1014269
-  },
-  {
-    "date": "2026-11-28",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-11-28.pdf",
-    "lead": "Japan pushes back as Washington eyes higher tariffs",
-    "front": "/paper/editions/2026-11-28.jpg",
-    "size": 1028077
   }
 ]
