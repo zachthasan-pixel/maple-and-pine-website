@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2027-01-01.pdf",
+    "lead": "Trump weighs a new round of major strikes on Iran",
+    "front": "/paper/editions/2027-01-01.jpg",
+    "size": 926352
+  },
+  {
     "date": "2026-12-31",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2026-12-31.pdf",
@@ -230,13 +238,5 @@
     "lead": "Nvidia’s Huang faces lawmakers behind closed doors",
     "front": "/paper/editions/2026-12-02.jpg",
     "size": 1007784
-  },
-  {
-    "date": "2026-12-01",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-12-01.pdf",
-    "lead": "Spain’s right-wing bloc wins, ousting Sánchez",
-    "front": "/paper/editions/2026-12-01.jpg",
-    "size": 972686
   }
 ]
