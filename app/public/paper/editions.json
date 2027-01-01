@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "Maple & Pine Press",
+    "file": "/paper/editions/2027-01-02.pdf",
+    "lead": "Trump raises tariffs on Canadian cars and auto parts",
+    "front": "/paper/editions/2027-01-02.jpg",
+    "size": 1118380
+  },
+  {
     "date": "2027-01-01",
     "title": "Maple & Pine Press",
     "file": "/paper/editions/2027-01-01.pdf",
@@ -230,13 +238,5 @@
     "lead": "Warren Buffett, the investor Main Street trusted, dies at 96",
     "front": "/paper/editions/2026-12-03.jpg",
     "size": 903869
-  },
-  {
-    "date": "2026-12-02",
-    "title": "Maple & Pine Press",
-    "file": "/paper/editions/2026-12-02.pdf",
-    "lead": "Nvidia’s Huang faces lawmakers behind closed doors",
-    "front": "/paper/editions/2026-12-02.jpg",
-    "size": 1007784
   }
 ]
